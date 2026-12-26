@@ -37,7 +37,8 @@ signals/
 ├── models/         # Prediction models
 └── utils/          # Helpers
 tools/
-└── rvwap_efficiency.py  # CLI: market efficiency analyzer
+├── rvwap_efficiency.py  # CLI: market efficiency analyzer
+└── btc_levels.py        # CLI: daily HTF levels (opens, ranges, VWAPs, profile, swings)
 ```
 
 ## RVWAP Market Efficiency
@@ -49,6 +50,20 @@ python tools/rvwap_efficiency.py --symbol BTCUSDT --interval 1h --chart --backte
 ```
 
 Scores market efficiency 0-100 based on deviation, mean-reversion speed, volume consistency, and z-score stability. Generates signals: `STRONG_LONG`, `WEAK_LONG`, `NEUTRAL`, `WEAK_SHORT`, `STRONG_SHORT`.
+
+## BTC HTF Levels
+
+Computes the higher-timeframe reference levels for "HTF structure -> LTF execution" trading:
+daily/weekly/monthly/yearly opens, prior day/week/month highs and lows, weekly and monthly
+anchored VWAPs, prior-week volume profile (POC/VAH/VAL, approximated from 1h candles),
+200D SMA, confirmed daily swing highs/lows with a structure bias, and a 4h RVWAP read.
+
+```bash
+python tools/btc_levels.py --out levels.json
+```
+
+Data comes from Binance spot candles via `data-api.binance.vision` (the public market-data
+host, reachable where `api.binance.com` is geo-blocked).
 
 ## Install
 
